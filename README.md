@@ -112,8 +112,8 @@ For details, see the [manuscript](paper/CivicPulse_STGNN.pdf), [limitations](doc
 
 **Internship:** Palanam.
 
-The reported model-training runs were executed by the author. OpenAI ChatGPT assisted with implementation, analysis and verification scripts, manuscript drafting and figure preparation; details are disclosed in the manuscript.
+The reported model-training runs were executed by the author. OpenAI ChatGPT assisted with implementation.
 
-The manuscript is an unsubmitted, unreviewed research discussion paper. Supervisor acknowledgment does not imply co-authorship or institutional endorsement. Publication authorship, code licensing and institutional release permissions are subject to confirmation; see the [release checklist](docs/RELEASE_CHECKLIST.md).
+
 
 **Data source:** [NYC Open Data — 311 Service Requests from 2020 to Present](https://data.cityofnewyork.us/d/erm2-nwe9).
