@@ -1,0 +1,74 @@
+{
+  "model": "original archived GCN-GRU, seed 42 only",
+  "checkpoint_sha256": "e7a1803579e33d922cdda419f9d94fbd9dc2af9c7678177761c444811220ecd6",
+  "new_snapshot_sha256": "e27b8382f016df2f082933baea9cad480fa7181e5ee638775d3fa6a57aea2466",
+  "archive_validation_threshold": 0.7,
+  "coverage_rule": "Both predeclared exact labels occur across city in each chronological 7-day block (last partial included).",
+  "coverage_counts": {
+    "HEAT/HOT WATER": [
+      3256,
+      2240,
+      10231,
+      8578,
+      5528,
+      7145,
+      16186,
+      9070,
+      2850
+    ],
+    "Street Condition": [
+      1333,
+      1294,
+      1231,
+      1219,
+      1002,
+      956,
+      1108,
+      931,
+      483
+    ]
+  },
+  "rows": [
+    {
+      "period": "Jan-Sep archived diagnostic",
+      "seed": 42,
+      "threshold": 0.7,
+      "anchors": 271,
+      "nodes": 80,
+      "cases": 21680,
+      "AP": 0.5517225131577825,
+      "F1": 0.4111507128309572
+    },
+    {
+      "period": "Jan-Jul archived diagnostic",
+      "seed": 42,
+      "threshold": 0.7,
+      "anchors": 210,
+      "nodes": 80,
+      "cases": 16800,
+      "AP": 0.5857694149348167,
+      "F1": 0.434531979138073
+    },
+    {
+      "period": "Oct-Nov stable categories",
+      "seed": 42,
+      "threshold": 0.7,
+      "anchors": 59,
+      "nodes": 40,
+      "cases": 2360,
+      "AP": 0.5482520701861647,
+      "F1": 0.4953416149068323
+    },
+    {
+      "period": "Oct-Nov all categories source-break diagnostic",
+      "seed": 42,
+      "threshold": 0.7,
+      "anchors": 59,
+      "nodes": 80,
+      "cases": 4720,
+      "AP": 0.5375450963436538,
+      "F1": 0.4953416149068323
+    }
+  ],
+  "warning": "Jan-Jul / Jan-Sep already examined; Oct-Nov new snapshot has short horizon; no tuning or retraining."
+}
