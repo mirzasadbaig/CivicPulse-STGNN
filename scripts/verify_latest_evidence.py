@@ -4,8 +4,10 @@ from pathlib import Path
 import io,json,re,subprocess,sys,tempfile,zipfile
 import numpy as np
 import pandas as pd
-from sklearn.metrics import average_precision_score,f1_score,precision_score,recall_score
+from sklearn.metrics import f1_score,precision_score,recall_score
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.evidence_metrics import archived_average_precision
 P=ROOT/'paper'; A=P/'evidence/original_archives'
 with tempfile.TemporaryDirectory() as tmp:
     subprocess.run([sys.executable,str(P/'analyze_saved_predictions.py'),str(A/'CivicPulse_Permutation_Results.zip'),str(A/'CivicPulse_Reviewer_Experiment_Results.zip'),tmp],check=True)
@@ -22,7 +24,7 @@ with zipfile.ZipFile(A/'CivicPulse_GBM_Corrected_Results.zip') as z:
         ix=dates<=pd.Timestamp('2026-07-29') if 'Jul' in row.period else np.ones(len(dates),dtype=bool)
         yt=y[ix].ravel(); pr=pred[ix].ravel(); yp=pr>=row.threshold
         assert len(yt)==row.n
-        for k,v in [('ap',average_precision_score(yt,pr)),('f1',f1_score(yt,yp)),('precision',precision_score(yt,yp)),('recall',recall_score(yt,yp))]:
+        for k,v in [('ap',archived_average_precision(yt,pr)),('f1',f1_score(yt,yp)),('precision',precision_score(yt,yp)),('recall',recall_score(yt,yp))]:
             assert abs(v-getattr(row,k))<1e-10,(k,row.period)
     print('OK: corrected GBM 2026 metrics match saved scores.')
 s=(ROOT/'dashboard/index.html').read_text()

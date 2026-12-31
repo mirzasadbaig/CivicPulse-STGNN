@@ -99,6 +99,22 @@ cd ..
 
 The PDF build needs TeX Live with IEEEtran. `verify_latest_evidence.py` recomputes metrics from archived predictions and checks topology results and corrected GBM; it does not fit models. `paper/analyze_saved_predictions.py` regenerates diagnostics. The archived ZIPs are deliberately tracked as evidence and retained verbatim. The category-threshold verifier reselects validation cutoffs and recomputes all 15 spatial-refit metric rows.
 
+### Cross-version precision in saved-output checks
+
+The December 10, 2026 CI failure was reproduced with scikit-learn 1.10.0;
+the same unchanged verifier passed with 1.9.1. All 20 permutations were
+still distinct, and F1, precision and recall matched. The difference was
+average precision (AP): 159 of 210 archived rows exceeded the original
+`1e-10` comparison tolerance, with a maximum absolute difference of
+`1.0821317e-9`. The newer library computes unweighted precision-recall
+counts using the score dtype, rather than NumPy float64. Saved neural
+probabilities are float32. The verifiers now explicitly promote scores to
+float64 for ranking metrics, retaining the original dtype for decision
+thresholds and the output oracle threshold. This is lossless promotion, not
+recalibration. The original tolerance, ZIP archives, predictions, paper
+and reported metrics are unchanged. Regression tests exercise an archived
+row and tied scores. These checks test metric reproducibility, not retraining.
+
 ## Dashboard rebuild
 
 ```bash
