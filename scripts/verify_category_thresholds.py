@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Recompute validation-selected thresholds and all 15 spatial-refit metric rows. No fitting."""
-import argparse, io, json, zipfile
+import argparse, io, json, sys, zipfile
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from sklearn.metrics import average_precision_score, f1_score, precision_score, recall_score
+from sklearn.metrics import f1_score, precision_score, recall_score
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.evidence_metrics import archived_average_precision
 E=ROOT/'paper/evidence'; A=E/'original_archives'; OUT=E/'final_review'
 
 def select(y,p):
@@ -37,7 +39,7 @@ def run():
             cuts.append(dict(seed=seed,global_threshold=t,**ts)); tv=np.array([ts[c] for c in cats]); rr=[]
             with np.load(io.BytesIO(prior.read(old+f'spatial_{seed}.npz')),allow_pickle=False) as d: diffs.append(float(np.max(np.abs(p-d['pred']))))
             for period,yy,pp in [('2025 validation',yv,v),('Jan-Jul 2026',y[:210],p[:210]),('Jan-Sep 2026',y,p)]:
-                truth=yy.ravel(); g=(pp>=t).ravel(); dec=(pp>=tv).ravel(); r=dict(topology='spatial',seed=seed,period=period,global_f1=f1_score(truth,g),ap=average_precision_score(truth,pp.ravel()),category_f1=f1_score(truth,dec),category_precision=precision_score(truth,dec,zero_division=0),category_recall=recall_score(truth,dec,zero_division=0));rr.append(r);rows.append(r)
+                truth=yy.ravel(); g=(pp>=t).ravel(); dec=(pp>=tv).ravel(); r=dict(topology='spatial',seed=seed,period=period,global_f1=f1_score(truth,g),ap=archived_average_precision(truth,pp.ravel()),category_f1=f1_score(truth,dec),category_precision=precision_score(truth,dec,zero_division=0),category_recall=recall_score(truth,dec,zero_division=0));rr.append(r);rows.append(r)
             pd.testing.assert_frame_equal(pd.DataFrame(rr),pd.DataFrame(meta['rows']),check_exact=False,atol=1e-10,rtol=1e-10)
         df=pd.DataFrame(rows); pd.testing.assert_frame_equal(df,pd.read_csv(io.BytesIO(z.read(b+'runs.csv'))),check_exact=False,atol=1e-10,rtol=1e-10)
         cols=['global_f1','ap','category_f1','category_precision','category_recall']; means=df.groupby(['period','topology'])[cols].mean().reset_index(); pd.testing.assert_frame_equal(means,pd.read_csv(io.BytesIO(z.read(b+'topology_means.csv'))),check_exact=False,atol=1e-10,rtol=1e-10)
